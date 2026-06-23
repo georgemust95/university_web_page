@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universitet Portali - Xavfsiz Boshqaruv Tizimi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .admin-input {
+            width: 100%;
+            background-color: #0f172a;
+            border: 1px solid rgba(71, 85, 105, 0.6);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            color: #f1f5f9;
+            transition: all 0.2s;
+        }
+        .admin-input:focus {
+            outline: none;
+            border-color: #14b8a6;
+            box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2);
+        }
+        .toast-active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+    <!-- Dinamik Bildirishnoma (Toast Notification) -->
+    <div id="toast" class="fixed top-6 right-6 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 max-w-sm w-full bg-slate-900 border-l-4 border-teal-500 text-white p-4 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none">
+        <div id="toast-icon" class="text-teal-400">
+            <i class="fa-solid fa-circle-check text-xl"></i>
+        </div>
+        <div class="flex-1">
+            <p id="toast-message" class="text-sm font-medium">Amal muvaffaqiyatli bajarildi!</p>
+        </div>
+    </div>
+
+    <!-- Tizimga Kirish Ekrami (Authentication Screen) -->
+    <div id="login-screen" class="flex-grow flex items-center justify-center px-6 z-10">
+        <div class="w-full max-w-md glass-dark p-8 rounded-3xl shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <div class="inline-block bg-teal-500/10 p-3 rounded-2xl text-teal-400 mb-2">
+                    <i class="fa-solid fa-shield-halved text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-white">Xavfsiz Boshqaruv Tuguni</h1>
+                <p class="text-slate-400 text-xs font-mono">Ma'lumotlar: admin | Token: lyceum2026</p>
+            </div>
+            <form onsubmit="SecurityModule.handleLogin(event)" class="space-y-4">
+                <input type="text" id="username" required placeholder="Admin ID" class="admin-input">
+                <input type="password" id="password" required placeholder="Xavfsizlik Tokeni" class="admin-input">
+                <div id="login-error" class="text-xs text-rose-400 hidden font-medium">❌ Kirish tokenlari noto'g'ri.</div>
+                <button type="submit" class="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-3.5 rounded-xl text-sm shadow-lg transition-all">Tizimga kirish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Asosiy Ishchi Oyna (Dashboard) -->
+    <div id="dashboard" class="hidden flex-grow z-10">
+        <header class="border-b border-slate-800/80 bg-slate-950/40 backdrop-blur-md px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-teal-500 p-2.5 rounded-xl text-slate-900">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <span class="font-bold text-lg">Universitet<span class="text-teal-400">Control</span></span>
+            </div>
+            <button onclick="SecurityModule.handleLogout()" class="text-xs bg-slate-800 hover:bg-rose-950/40 px-4 py-2 rounded-xl transition-colors">Tizimdan chiqish</button>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-6 py-10 space-y-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- 1. Yangilik Tarqatish va Muhandislik Yechimlari Moduli -->
+                <section class="lg:col-span-7 glass-dark p-6 rounded-3xl shadow-xl space-y-5">
+                    <div class="flex justify-between items-center">
+                        <h3 id="form-heading" class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-bullhorn text-teal-400"></i> Yangi e'lon tarqatish
+                        </h3>
+                        <button id="cancel-edit-btn" onclick="NewsModule.cancelEdit()" class="hidden text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1 rounded-lg">Bekor qilish</button>
+                    </div>
+
+                    <form onsubmit="NewsModule.dispatch(event)" class="space-y-4">
+                        <!-- Yashirin ID tahrirlash paytida kerak bo'ladi -->
+                        <input type="hidden" id="post-id">
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1.5 font-medium">Sarlavha</label>
+                                <input type="text" id="post-title" required placeholder="Mavzuni kiriting" class="admin-input">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1.5 font-medium">Turkum (Kategoriya)</label>
+                                <select id="post-category" class="admin-input">
+                                    <option value="Academic">Akademik jarayon</option>
+                                    <option value="Exams">Imtihonlar va baholash</option>
+                                    <option value="Events">Kutilayotgan tadbirlar</option>
+                                    <option value="Urgent">Shoshilinch xabar</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- 1-Yechim: Maqsadli Auditoriya Yo'nalishi -->
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1.5 font-medium">Maqsadli Auditoriya (Axborot shovqiniga qarshi)</label>
+                                <select id="post-audience" class="admin-input">
+                                    <option value="Barchasi">Barcha talabalar va o'qituvchilar</option>
+                                    <option value="1-kurs">Faqat 1-kurs talabalari</option>
+                                    <option value="2-kurs">Faqat 2-kurs talabalari</option>
+                                    <option value="3-kurs">Faqat 3-kurs talabalari</option>
+                                    <option value="4-kurs">Faqat 4-kurs talabalari (Bitiruvchilar)</option>
+                                    <option value="O'qituvchilar">Faqat Professor-o'qituvchilar</option>
+                                </select>
+                            </div>
+                            <!-- 2-Yechim: Avtomatik arxivlash (TTL) -->
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1.5 font-medium">E'lonning faollik muddati (TTL / Arxivlash)</label>
+                                <select id="post-ttl" class="admin-input">
+                                    <option value="unlimited">Cheksiz (Arxivlanmasin)</option>
+                                    <option value="1">1 kun (Tezkor e'lonlar)</option>
+                                    <option value="7">7 kun (Haftalik e'lonlar)</option>
+                                    <option value="14">14 kun (Ikki haftalik)</option>
+                                    <option value="30">30 kun (Oylik ko'rsatgichlar)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 3-Yechim: Savol-javob va Moderatsiya (Q&A Board) holati -->
+                        <div class="flex items-center gap-3 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                            <input type="checkbox" id="post-qa-enabled" checked class="w-4 h-4 text-teal-600 bg-slate-950 border-slate-700 rounded focus:ring-teal-500">
+                            <div class="text-xs">
+                                <label for="post-qa-enabled" class="font-bold text-white cursor-pointer">Savol-Javob va Moderatsiya (Q&A Board) modulini faollashtirish</label>
+                                <p class="text-slate-400">Talabalar ushbu xabar ostida savol qoldirishlari va rasmiy javob olishlari mumkin bo'ladi.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-xs text-slate-400 block mb-1.5 font-medium">Xabar matni</label>
+                            <textarea id="post-content" rows="4" required placeholder="Xabar matnini to'liq kiriting..." class="admin-input"></textarea>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition-colors flex justify-center items-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> <span id="submit-btn-text">Ma'lumotni tarqatish</span>
+                        </button>
+                    </form>
+                </section>
+
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <!-- Dinamik Havolalar Injector -->
+                    <section id="link-injector-section" class="glass-dark p-6 rounded-3xl shadow-xl space-y-4">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-link text-indigo-400"></i> Dinamik navigatsiya havolalari
+                        </h3>
+                        <form onsubmit="LinkModule.inject(event)" class="space-y-3">
+                            <input type="text" id="link-name" required placeholder="Kutubxona, Reyting va h.z." class="admin-input !py-2 !text-xs">
+                            <input type="url" id="link-url" required placeholder="https://manzil.uz" class="admin-input !py-2 !text-xs">
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 rounded-xl text-xs transition-colors">Navigatsiyaga qo'shish</button>
+                        </form>
+                        <button onclick="LinkModule.reset()" class="w-full text-center text-[11px] text-rose-400 hover:underline pt-2 border-t border-slate-800/60 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-trash-can text-[10px]"></i> Barcha havolalarni tozalash
+                        </button>
+                    </section>
+
+                    <!-- Interfeys Vizual Sozlamalari (Style Customizer) -->
+                    <section id="css-customizer-section" class="glass-dark p-6 rounded-3xl shadow-xl space-y-4">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-palette text-amber-400"></i> Masofaviy UI Sozlamalari
+                        </h3>
+                        <form onsubmit="StyleModule.inject(event)" class="space-y-3">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="text-[10px] text-slate-400 block mb-1">Border Qalinligi</label>
+                                    <input type="text" id="ui-border-width" placeholder="e.g., 2" class="admin-input !py-1.5 !text-xs">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-slate-400 block mb-1">Border Rangi</label>
+                                    <input type="color" id="ui-border-color" value="#14b8a6" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-0.5 h-8 focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="text-[10px] text-slate-400 block mb-1">Radius (Burchak)</label>
+                                    <input type="text" id="ui-border-radius" placeholder="e.g., 24" class="admin-input !py-1.5 !text-xs">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-slate-400 block mb-1">Tashqi Margin</label>
+                                    <input type="text" id="ui-margin" placeholder="e.g., 10" class="admin-input !py-1.5 !text-xs">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] text-slate-400 block mb-1">Sarlavha Shrift O'lchami</label>
+                                <input type="text" id="ui-font-size" placeholder="e.g., 20" class="admin-input !py-1.5 !text-xs">
+                            </div>
+
+                            <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 rounded-xl text-xs mt-2 transition-colors">Interfeys uslubini yangilash</button>
+                        </form>
+                        <button onclick="StyleModule.reset()" class="w-full text-center text-[11px] text-rose-400 hover:underline pt-2 border-t border-slate-800/60 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i> Standart uslubga qaytarish
+                        </button>
+                    </section>
+                </div>
+            </div>
+
+            <!-- E'lonlar va Ularning Modullarini Boshqarish Jadvali (Table) -->
+            <section class="glass-dark p-6 rounded-3xl shadow-xl space-y-4 col-span-12">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-teal-400"></i> Faol e'lonlar va muhandislik modullari
+                    </h3>
+                    <span id="posts-counter" class="text-xs bg-slate-800/80 border border-slate-700/60 text-slate-300 px-3 py-1 rounded-full font-mono">Faol: 0</span>
+                </div>
+                
+                <div class="overflow-x-auto rounded-xl border border-slate-800/60">
+                    <table class="w-full border-collapse text-left text-sm text-slate-200">
+                        <thead class="bg-slate-950/80 border-b border-slate-800 text-xs font-semibold uppercase text-slate-400">
+                            <tr>
+                                <th class="px-6 py-4">Kategoriya</th>
+                                <th class="px-6 py-4">Auditoriya</th>
+                                <th class="px-6 py-4">Sarlavha</th>
+                                <th class="px-6 py-4">Yashovchanlik (TTL)</th>
+                                <th class="px-6 py-4">Q&A Moduli</th>
+                                <th class="px-6 py-4 text-center">Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-news-table-body" class="divide-y divide-slate-800/60">
+                            <!-- Dinamik ma'lumotlar JS orqali joylanadi -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-600">
+        <p>© 2026 Core Scalable Administration Node • Universitet Infratuzilmasi</p>
+    </footer>
+
+    <script>
+        // Notification Module (Toast)
+        const NotificationModule = {
+            show(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                const text = document.getElementById('toast-message');
+                const icon = document.getElementById('toast-icon');
+
+                text.textContent = message;
+
+                if (type === 'error') {
+                    toast.style.borderColor = '#f43f5e';
+                    icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-500 text-xl"></i>';
+                } else {
+                    toast.style.borderColor = '#14b8a6';
+                    icon.innerHTML = '<i class="fa-solid fa-circle-check text-teal-400 text-xl"></i>';
+                }
+
+                toast.classList.add('toast-active');
+
+                setTimeout(() => {
+                    toast.classList.remove('toast-active');
+                }, 3000);
+            }
+        };
+
+        // Security Module (Autentifikatsiya)
+        const SecurityModule = {
+            init() {
+                if (sessionStorage.getItem('admin_logged_in') === 'true') {
+                    document.getElementById('login-screen').classList.add('hidden');
+                    document.getElementById('dashboard').classList.remove('hidden');
+                    StyleModule.loadCurrent();
+                    NewsModule.renderTable();
+                }
+            },
+            handleLogin(e) {
+                e.preventDefault();
+                const user = document.getElementById('username').value.trim();
+                const pass = document.getElementById('password').value.trim();
+
+                if (user === "admin" && pass === "lyceum2026") {
+                    document.getElementById('login-error').classList.add('hidden');
+                    document.getElementById('login-screen').classList.add('hidden');
+                    document.getElementById('dashboard').classList.remove('hidden');
+                    sessionStorage.setItem('admin_logged_in', 'true');
+                    StyleModule.loadCurrent();
+                    NewsModule.renderTable();
+                    NotificationModule.show('Sessiya muvaffaqiyatli xavfsiz boshlandi!');
+                } else {
+                    document.getElementById('login-error').classList.remove('hidden');
+                    NotificationModule.show('Kirish rad etildi. Ma\'lumotlarni tekshiring.', 'error');
+                }
+            },
+            handleLogout() {
+                sessionStorage.removeItem('admin_logged_in');
+                document.getElementById('dashboard').classList.add('hidden');
+                document.getElementById('login-screen').classList.remove('hidden');
+                NotificationModule.show('Tizimdan muvaffaqiyatli chiqildi.');
+            }
+        };
+
+        // News & Engineering Modules (Yangiliklarni boshqarish)
+        const NewsModule = {
+            dispatch(e) {
+                e.preventDefault();
+                const idInput = document.getElementById('post-id').value;
+                const title = document.getElementById('post-title').value;
+                const category = document.getElementById('post-category').value;
+                const audience = document.getElementById('post-audience').value;
+                const ttl = document.getElementById('post-ttl').value;
+                const qaEnabled = document.getElementById('post-qa-enabled').checked;
+                const content = document.getElementById('post-content').value;
+
+                let currentFeed = JSON.parse(localStorage.getItem('lyceum_news_feed')) || [];
+
+                if (idInput) {
+                    // Tahrirlash (Edit) rejimi
+                    currentFeed = currentFeed.map(post => {
+                        if (post.id === parseInt(idInput)) {
+                            return {
+                                ...post,
+                                title,
+                                category,
+                                audience,
+                                ttl,
+                                qaEnabled,
+                                content,
+                                span: content.length > 120 ? 'md:col-span-8' : 'md:col-span-4'
+                            };
+                        }
+                        return post;
+                    });
+                    NotificationModule.show('E\'lon muvaffaqiyatli tahrirlandi!');
+                } else {
+                    // Yangi qo'shish rejimi
+                    const newPost = {
+                        id: Date.now() + Math.floor(Math.random() * 1000),
+                        title: title,
+                        category: category,
+                        audience: audience,
+                        ttl: ttl,
+                        qaEnabled: qaEnabled,
+                        content: content,
+                        date: "Just Now",
+                        span: content.length > 120 ? 'md:col-span-8' : 'md:col-span-4',
+                        qaList: [] // Savol-javoblar uchun bo'sh massiv
+                    };
+                    currentFeed.unshift(newPost);
+                    NotificationModule.show('E\'lon maqsadli auditoriyaga muvaffaqiyatli tarqatildi!');
+                }
+
+                localStorage.setItem('lyceum_news_feed', JSON.stringify(currentFeed));
+                this.cancelEdit();
+                this.renderTable();
+                window.dispatchEvent(new Event('storage'));
+            },
+
+            editPost(postId) {
+                const currentFeed = JSON.parse(localStorage.getItem('lyceum_news_feed')) || [];
+                const post = currentFeed.find(p => p.id === postId);
+
+                if (post) {
+                    document.getElementById('post-id').value = post.id;
+                    document.getElementById('post-title').value = post.title;
+                    document.getElementById('post-category').value = post.category;
+                    document.getElementById('post-audience').value = post.audience || 'Barchasi';
+                    document.getElementById('post-ttl').value = post.ttl || 'unlimited';
+                    document.getElementById('post-qa-enabled').checked = post.qaEnabled !== false;
+                    document.getElementById('post-content').value = post.content;
+
+                    document.getElementById('form-heading').innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-400"></i> E\'lonni tahrirlash';
+                    document.getElementById('submit-btn-text').textContent = 'O\'zgarishlarni saqlash';
+                    document.getElementById('submit-btn').className = "w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition-colors flex justify-center items-center gap-2";
+                    document.getElementById('cancel-edit-btn').classList.remove('hidden');
+                    
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            },
+
+            cancelEdit() {
+                document.getElementById('post-id').value = '';
+                document.getElementById('post-title').value = '';
+                document.getElementById('post-content').value = '';
+                document.getElementById('post-audience').value = 'Barchasi';
+                document.getElementById('post-ttl').value = 'unlimited';
+                document.getElementById('post-qa-enabled').checked = true;
+
+                document.getElementById('form-heading').innerHTML = '<i class="fa-solid fa-bullhorn text-teal-400"></i> Yangi e\'lon tarqatish';
+                document.getElementById('submit-btn-text').textContent = 'Ma\'lumotni tarqatish';
+                document.getElementById('submit-btn').className = "w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition-colors flex justify-center items-center gap-2";
+                document.getElementById('cancel-edit-btn').classList.add('hidden');
+            },
+
+            deletePost(postId) {
+                let currentFeed = JSON.parse(localStorage.getItem('lyceum_news_feed')) || [];
+                const updatedFeed = currentFeed.filter(post => post.id !== postId);
+                localStorage.setItem('lyceum_news_feed', JSON.stringify(updatedFeed));
+                
+                NotificationModule.show('E\'lon muvaffaqiyatli o\'chirildi!', 'success');
+                this.renderTable();
+                window.dispatchEvent(new Event('storage'));
+            },
+
+            renderTable() {
+                const tableBody = document.getElementById('admin-news-table-body');
+                const counter = document.getElementById('posts-counter');
+                const currentFeed = JSON.parse(localStorage.getItem('lyceum_news_feed')) || [];
+                
+                tableBody.innerHTML = '';
+                counter.textContent = `Faol: ${currentFeed.length}`;
+
+                if (currentFeed.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="px-6 py-12 text-center text-slate-500 font-medium">
+                                <i class="fa-regular fa-folder-open text-2xl block mb-2 text-slate-600"></i>
+                                Hozircha birorta ham e'lon joylanmagan.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                currentFeed.forEach(post => {
+                    let badgeClass = 'bg-slate-800 border-slate-700 text-slate-400';
+                    if (post.category === 'Academic') badgeClass = 'bg-blue-500/10 border-blue-500/30 text-blue-400';
+                    if (post.category === 'Exams') badgeClass = 'bg-amber-500/10 border-amber-500/30 text-amber-400';
+                    if (post.category === 'Events') badgeClass = 'bg-purple-500/10 border-purple-500/30 text-purple-400';
+                    if (post.category === 'Urgent') badgeClass = 'bg-rose-500/10 border-rose-500/30 text-rose-400';
+
+                    let audienceClass = 'bg-slate-800 text-slate-300';
+                    if (post.audience && post.audience.includes('kurs')) audienceClass = 'bg-teal-500/10 text-teal-400 border border-teal-500/20';
+                    if (post.audience === 'O\'qituvchilar') audienceClass = 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20';
+
+                    const ttlText = post.ttl === 'unlimited' || !post.ttl ? 'Doimiy' : `${post.ttl} kun`;
+                    const qaStatusText = post.qaEnabled !== false ? '✅ Faol' : '🚫 O\'chirilgan';
+
+                    tableBody.innerHTML += `
+                        <tr class="hover:bg-slate-900/40 transition-colors">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2.5 py-1 text-xs font-semibold rounded-md border ${badgeClass}">
+                                    ${post.category}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 py-0.5 text-[11px] font-medium rounded ${audienceClass}">
+                                    ${post.audience || 'Barchasi'}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 font-semibold text-white max-w-xs truncate">${post.title}</td>
+                            <td class="px-6 py-4 text-slate-300 text-xs">${ttlText}</td>
+                            <td class="px-6 py-4 text-slate-300 text-xs">${qaStatusText}</td>
+                            <td class="px-6 py-4 text-center whitespace-nowrap flex gap-2 justify-center">
+                                <button onclick="NewsModule.editPost(${post.id})" class="text-xs bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 px-3 py-1.5 rounded-lg transition-all inline-flex items-center gap-1">
+                                    <i class="fa-solid fa-pen-to-square"></i> Tahrirlash
+                                </button>
+                                <button onclick="NewsModule.deletePost(${post.id})" class="text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 px-3 py-1.5 rounded-lg transition-all inline-flex items-center gap-1">
+                                    <i class="fa-solid fa-trash-can"></i> O'chirish
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+        };
+
+        // Link Module (Dinamik menyu)
+        const LinkModule = {
+            inject(e) {
+                e.preventDefault();
+                const name = document.getElementById('link-name').value;
+                const url = document.getElementById('link-url').value;
+
+                let currentLinks = JSON.parse(localStorage.getItem('admin_injected_links')) || [];
+                currentLinks.push({ name, url });
+                localStorage.setItem('admin_injected_links', JSON.stringify(currentLinks));
+
+                document.getElementById('link-name').value = '';
+                document.getElementById('link-url').value = '';
+                
+                NotificationModule.show('Yangi menyu havolasi muvaffaqiyatli qo\'shildi!');
+                window.dispatchEvent(new Event('storage'));
+            },
+            reset() {
+                localStorage.removeItem('admin_injected_links');
+                NotificationModule.show('Kiritilgan dinamik havolalar tozalandi.');
+                window.dispatchEvent(new Event('storage'));
+            }
+        };
+
+        // Style Module (Vizual sozlash)
+        const StyleModule = {
+            autoFormatUnit(val) {
+                if (!val) return '';
+                return /^\d+$/.test(val.trim()) ? `${val.trim()}px` : val.trim();
+            },
+            inject(e) {
+                e.preventDefault();
+                
+                const borderWidth = this.autoFormatUnit(document.getElementById('ui-border-width').value) || '1px';
+                const borderColor = document.getElementById('ui-border-color').value || 'rgba(255,255,255,0.1)';
+                const borderRadius = this.autoFormatUnit(document.getElementById('ui-border-radius').value) || '1.5rem';
+                const margin = this.autoFormatUnit(document.getElementById('ui-margin').value) || '0px';
+                const fontSize = this.autoFormatUnit(document.getElementById('ui-font-size').value) || '1.25rem';
+
+                const styleObject = { borderWidth, borderColor, borderRadius, margin, fontSize };
+                localStorage.setItem('admin_separated_styles', JSON.stringify(styleObject));
+
+                const compiledCSS = `
+                    .custom-target-card {
+                        border: ${borderWidth} solid ${borderColor} !important;
+                        border-radius: ${borderRadius} !important;
+                        margin: ${margin} !important;
+                    }
+                    .custom-target-card h3 {
+                        font-size: ${fontSize} !important;
+                    }
+                `;
+                localStorage.setItem('admin_injected_css', compiledCSS);
+                NotificationModule.show('Dizayn o\'zgarishlari muvaffaqiyatli yuborildi!');
+                window.dispatchEvent(new Event('storage'));
+            },
+            loadCurrent() {
+                const savedStyles = JSON.parse(localStorage.getItem('admin_separated_styles'));
+                if (savedStyles) {
+                    document.getElementById('ui-border-width').value = savedStyles.borderWidth || '';
+                    document.getElementById('ui-border-color').value = savedStyles.borderColor || '#14b8a6';
+                    document.getElementById('ui-border-radius').value = savedStyles.borderRadius || '';
+                    document.getElementById('ui-margin').value = savedStyles.margin || '';
+                    document.getElementById('ui-font-size').value = savedStyles.fontSize || '';
+                }
+            },
+            reset() {
+                localStorage.removeItem('admin_injected_css');
+                localStorage.removeItem('admin_separated_styles');
+                
+                document.getElementById('ui-border-width').value = '';
+                document.getElementById('ui-border-radius').value = '';
+                document.getElementById('ui-margin').value = '';
+                document.getElementById('ui-font-size').value = '';
+                
+                NotificationModule.show('Uslub sozlamalari dastlabki holatga qaytarildi.');
+                window.dispatchEvent(new Event('storage'));
+            }
+        };
+
+        // Tizimni ishga tushirish
+        window.onload = () => SecurityModule.init();
+    </script>
+</body>
+</html>

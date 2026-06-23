@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIVERSITY - Murojaatlar Boshqaruv Markazi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .admin-input {
+            width: 100%;
+            background-color: #0f172a;
+            border: 1px solid rgba(71, 85, 105, 0.6);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            color: #f1f5f9;
+            transition: all 0.2s;
+        }
+        .admin-input:focus {
+            outline: none;
+            border-color: #14b8a6;
+            box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2);
+        }
+        .toast-active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+    <!-- Dinamik Bildirishnoma (Toast Notification) -->
+    <div id="toast" class="fixed top-6 right-6 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 max-w-sm w-full bg-slate-900 border-l-4 border-teal-500 text-white p-4 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none">
+        <div id="toast-icon" class="text-teal-400">
+            <i class="fa-solid fa-circle-check text-xl"></i>
+        </div>
+        <div class="flex-1">
+            <p id="toast-message" class="text-sm font-medium">Amal muvaffaqiyatli bajarildi!</p>
+        </div>
+    </div>
+
+    <!-- Tizimga Kirish Ekrami (Authentication Screen) -->
+    <div id="login-screen" class="flex-grow flex items-center justify-center px-6 z-10">
+        <div class="w-full max-w-md glass-dark p-8 rounded-3xl shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <div class="inline-block bg-teal-500/10 p-3 rounded-2xl text-teal-400 mb-2">
+                    <i class="fa-solid fa-shield-halved text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-white">Murojaatlar Boshqaruv Markazi</h1>
+                <p class="text-slate-400 text-xs font-mono">Xavfsiz Kirish: admin | Token: lyceum2026</p>
+            </div>
+            <form onsubmit="SecurityModule.handleLogin(event)" class="space-y-4">
+                <input type="text" id="username" required placeholder="Admin ID" class="admin-input">
+                <input type="password" id="password" required placeholder="Xavfsizlik Tokeni" class="admin-input">
+                <div id="login-error" class="text-xs text-rose-400 hidden font-medium">❌ Kirish tokenlari noto'g'ri.</div>
+                <button type="submit" class="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-3.5 rounded-xl text-sm shadow-lg transition-all">Tizimga kirish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Asosiy Ishchi Oyna (Dashboard) -->
+    <div id="dashboard" class="hidden flex-grow z-10 flex flex-col">
+        <header class="border-b border-slate-800/80 bg-slate-950/40 backdrop-blur-md px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-teal-500 p-2.5 rounded-xl text-slate-900">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <span class="font-bold text-lg">UNIVERSITY<span class="text-teal-400">Support-Control</span></span>
+            </div>
+            <button onclick="SecurityModule.handleLogout()" class="text-xs bg-slate-800 hover:bg-rose-950/40 px-4 py-2 rounded-xl transition-colors">Tizimdan chiqish</button>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-6 py-10 space-y-8 w-full flex-grow">
+            <!-- Statistika kartalari -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-dark p-6 rounded-2xl border border-slate-800/80 flex items-center justify-between">
+                    <div class="space-y-1">
+                        <span class="text-xs text-slate-400 font-medium">Umumiy murojaatlar</span>
+                        <h4 id="stat-total" class="text-3xl font-bold text-white font-mono">0</h4>
+                    </div>
+                    <div class="p-3 bg-blue-500/10 text-blue-400 rounded-xl"><i class="fa-solid fa-envelopes-bulk text-2xl"></i></div>
+                </div>
+                <div class="glass-dark p-6 rounded-2xl border border-slate-800/80 flex items-center justify-between">
+                    <div class="space-y-1">
+                        <span class="text-xs text-slate-400 font-medium">Javob kutilayotganlar</span>
+                        <h4 id="stat-pending" class="text-3xl font-bold text-amber-400 font-mono">0</h4>
+                    </div>
+                    <div class="p-3 bg-amber-500/10 text-amber-400 rounded-xl"><i class="fa-solid fa-hourglass-half text-2xl"></i></div>
+                </div>
+                <div class="glass-dark p-6 rounded-2xl border border-slate-800/80 flex items-center justify-between">
+                    <div class="space-y-1">
+                        <span class="text-xs text-slate-400 font-medium">Hal qilingan arizalar</span>
+                        <h4 id="stat-solved" class="text-3xl font-bold text-emerald-400 font-mono">0</h4>
+                    </div>
+                    <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl"><i class="fa-solid fa-circle-check text-2xl"></i></div>
+                </div>
+            </section>
+
+            <!-- Murojaatlar Ro'yxati va Javob berish Formasi -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Arizalar Ro'yxati (Chap tomon) -->
+                <div class="lg:col-span-7 glass-dark p-6 rounded-3xl border border-slate-800/80 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-bold text-white">Murojaatlar oqimi</h3>
+                        <!-- Saralash filtri -->
+                        <select id="filter-status" onchange="AdminEngine.render()" class="bg-slate-900 text-xs border border-slate-700 rounded-lg px-2.5 py-1 text-slate-300">
+                            <option value="all">Barcha holatlar</option>
+                            <option value="Yangi">Faqat yangi kelganlar</option>
+                            <option value="Javob berildi">Faqat javob berilganlar</option>
+                            <option value="Yopildi">Yopilganlar</option>
+                        </select>
+                    </div>
+
+                    <div id="admin-tickets-container" class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+                        <!-- Arizalar ro'yxati -->
+                    </div>
+                </div>
+
+                <!-- Javob berish oynasi (O'ng tomon) -->
+                <div class="lg:col-span-5 glass-dark p-6 rounded-3xl border border-slate-800/80 space-y-4 h-fit">
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-reply text-teal-400"></i> Ariza bo'yicha rasmiy javob
+                    </h3>
+
+                    <div id="active-ticket-box" class="space-y-4">
+                        <p class="text-xs text-slate-400 italic">Javob yozish uchun chap tomondagi murojaatlardan birini tanlang.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-600">
+        <p>© 2026 Core Scalable Administration Node • Universitet Infratuzilmasi</p>
+    </footer>
+
+    <script>
+        const statusStyles = {
+            'Yangi': 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+            'Javob berildi': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+            'Yopildi': 'bg-slate-500/10 text-slate-400 border-slate-500/20'
+        };
+
+        const typeBadges = {
+            'Akademik': 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
+            'Moliyaviy': 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+            'Texnik': 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+            'Shaxsiy': 'bg-rose-500/10 text-rose-300 border-rose-500/20'
+        };
+
+        // Toast Bildirishnomalar Moduli
+        const NotificationModule = {
+            show(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                const text = document.getElementById('toast-message');
+                const icon = document.getElementById('toast-icon');
+
+                text.textContent = message;
+
+                if (type === 'error') {
+                    toast.style.borderColor = '#f43f5e';
+                    icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-500 text-xl"></i>';
+                } else {
+                    toast.style.borderColor = '#14b8a6';
+                    icon.innerHTML = '<i class="fa-solid fa-circle-check text-teal-400 text-xl"></i>';
+                }
+
+                toast.classList.add('toast-active');
+
+                setTimeout(() => {
+                    toast.classList.remove('toast-active');
+                }, 3000);
+            }
+        };
+
+        // Security Module (Autentifikatsiya)
+        const SecurityModule = {
+            init() {
+                if (sessionStorage.getItem('admin_logged_in') === 'true') {
+                    document.getElementById('login-screen').classList.add('hidden');
+                    document.getElementById('dashboard').classList.remove('hidden');
+                    AdminEngine.init();
+                }
+            },
+            handleLogin(e) {
+                e.preventDefault();
+                const user = document.getElementById('username').value.trim();
+                const pass = document.getElementById('password').value.trim();
+
+                if (user === "admin" && pass === "lyceum2026") {
+                    document.getElementById('login-error').classList.add('hidden');
+                    document.getElementById('login-screen').classList.add('hidden');
+                    document.getElementById('dashboard').classList.remove('hidden');
+                    sessionStorage.setItem('admin_logged_in', 'true');
+                    AdminEngine.init();
+                    NotificationModule.show("Sessiya xavfsiz tarzda ishga tushirildi!");
+                } else {
+                    document.getElementById('login-error').classList.remove('hidden');
+                    NotificationModule.show("Xavfsizlik tokeni yoki login noto'g'ri.", "error");
+                }
+            },
+            handleLogout() {
+                sessionStorage.removeItem('admin_logged_in');
+                document.getElementById('dashboard').classList.add('hidden');
+                document.getElementById('login-screen').classList.remove('hidden');
+                NotificationModule.show("Sessiya tugatildi.");
+            }
+        };
+
+        // Admin Murojaatlar Boshqaruv Dvigateli
+        const AdminEngine = {
+            activeTicketId: null,
+
+            init() {
+                this.render();
+            },
+
+            render() {
+                const container = document.getElementById('admin-tickets-container');
+                const rawTickets = localStorage.getItem('university_support_tickets');
+                const tickets = JSON.parse(rawTickets) || [];
+                
+                const filterStatus = document.getElementById('filter-status').value;
+
+                // Statistikalarni hisoblash
+                const totalCount = tickets.length;
+                const pendingCount = tickets.filter(t => t.status === 'Yangi').length;
+                const solvedCount = tickets.filter(t => t.status === 'Javob berildi' || t.status === 'Yopildi').length;
+
+                document.getElementById('stat-total').textContent = totalCount;
+                document.getElementById('stat-pending').textContent = pendingCount;
+                document.getElementById('stat-solved').textContent = solvedCount;
+
+                container.innerHTML = '';
+
+                const filteredTickets = tickets.filter(t => filterStatus === 'all' || t.status === filterStatus);
+
+                if (filteredTickets.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center p-12 text-slate-500 font-medium italic">
+                            Belgilangan status bo'yicha hech qanday murojaat yo'q.
+                        </div>`;
+                    return;
+                }
+
+                filteredTickets.forEach(ticket => {
+                    const statusClass = statusStyles[ticket.status] || 'bg-slate-500/10 text-slate-400 border-slate-500/20';
+                    const typeClass = typeBadges[ticket.type] || 'bg-slate-500/10 text-slate-400 border-slate-500/20';
+                    const activeBorder = this.activeTicketId === ticket.id ? 'border-teal-500/85' : 'border-transparent';
+
+                    container.innerHTML += `
+                        <div onclick="AdminEngine.selectTicket(${ticket.id})" class="glass-dark p-5 rounded-2xl cursor-pointer border ${activeBorder} hover:border-slate-800 transition-all space-y-3 animate-fadeIn">
+                            <div class="flex justify-between items-center flex-wrap gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-2 py-0.5 rounded text-[9px] font-bold border ${typeClass}">${ticket.type}</span>
+                                    <span class="px-2 py-0.5 rounded text-[9px] font-bold border ${statusClass}">${ticket.status}</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 font-mono">${ticket.date}</span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white line-clamp-1">${ticket.subject}</h4>
+                                <p class="text-[11px] text-slate-400">Kimdan: <span class="text-slate-300 font-medium">${ticket.fullName} (${ticket.studentId})</span></p>
+                            </div>
+                        </div>
+                    `;
+                });
+            },
+
+            selectTicket(id) {
+                this.activeTicketId = id;
+                this.render(); // Faol chegara rangini o'zgartirish uchun qayta render
+
+                const rawTickets = localStorage.getItem('university_support_tickets');
+                const tickets = JSON.parse(rawTickets) || [];
+                const ticket = tickets.find(t => t.id === id);
+
+                const activeBox = document.getElementById('active-ticket-box');
+
+                if (ticket) {
+                    const statusClass = statusStyles[ticket.status] || 'bg-slate-500/10 text-slate-400 border-slate-500/20';
+                    activeBox.innerHTML = `
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800/80 space-y-2">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="text-sm font-bold text-white">${ticket.subject}</h4>
+                                        <p class="text-xs text-slate-400">${ticket.fullName} (${ticket.studentId}) - ${ticket.course}</p>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded text-[9px] font-bold border ${statusClass}">${ticket.status}</span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed bg-slate-950/80 p-3 rounded-xl border border-slate-900">${ticket.message}</p>
+                            </div>
+
+                            <form onsubmit="AdminEngine.submitReply(event, ${ticket.id})" class="space-y-3">
+                                <div>
+                                    <label class="text-xs text-slate-400 block mb-1.5 font-medium">Javob matni (Ssenariy rasmiy qarori)</label>
+                                    <textarea id="reply-text" rows="4" required class="admin-input" placeholder="Talaba arizasiga javobingizni barcha tafsilotlari bilan yozing...">${ticket.answer || ''}</textarea>
+                                </div>
+
+                                <div class="flex gap-2">
+                                    <button type="submit" class="flex-1 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition-colors flex justify-center items-center gap-1.5">
+                                        <i class="fa-solid fa-reply"></i> Javob yo'llash
+                                    </button>
+                                    <button type="button" onclick="AdminEngine.closeTicket(${ticket.id})" class="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 px-4 py-2.5 rounded-xl text-xs transition-colors font-semibold">
+                                        Murojaatni yopish
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    `;
+                }
+            },
+
+            submitReply(e, id) {
+                e.preventDefault();
+                const replyText = document.getElementById('reply-text').value.trim();
+
+                let rawTickets = localStorage.getItem('university_support_tickets');
+                let tickets = JSON.parse(rawTickets) || [];
+
+                tickets = tickets.map(ticket => {
+                    if (ticket.id === id) {
+                        return {
+                            ...ticket,
+                            status: 'Javob berildi',
+                            answer: replyText
+                        };
+                    }
+                    return ticket;
+                });
+
+                localStorage.setItem('university_support_tickets', JSON.stringify(tickets));
+                NotificationModule.show("Talaba arizasiga javob muvaffaqiyatli jo'natildi!");
+                this.render();
+                this.selectTicket(id); // O'ng oynani yangilash
+                window.dispatchEvent(new Event('storage'));
+            },
+
+            closeTicket(id) {
+                let rawTickets = localStorage.getItem('university_support_tickets');
+                let tickets = JSON.parse(rawTickets) || [];
+
+                tickets = tickets.map(ticket => {
+                    if (ticket.id === id) {
+                        return {
+                            ...ticket,
+                            status: 'Yopildi'
+                        };
+                    }
+                    return ticket;
+                });
+
+                localStorage.setItem('university_support_tickets', JSON.stringify(tickets));
+                NotificationModule.show("Murojaat yopiq statusga o'tkazildi!");
+                this.render();
+                this.selectTicket(id); // O'ng oynani yangilash
+                window.dispatchEvent(new Event('storage'));
+            }
+        };
+
+        // Real-time Storage Listener (Oyna o'rtasida real-vaqtda sinxronlash)
+        window.addEventListener('storage', () => AdminEngine.render());
+        window.onload = () => SecurityModule.init();
+    </script>
+</body>
+</html>
