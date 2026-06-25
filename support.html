@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>UNIVERSITY - Elektron Murojaat Portali</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,6 +12,7 @@
         .glass-dark {
             background: rgba(15, 23, 42, 0.65);
             backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .custom-input {
@@ -37,9 +38,8 @@
 </head>
 <body class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
 
-    <!-- Dinamik Bildirishnoma (Toast Notification) -->
-    <div id="toast" class="fixed top-6 right-6 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 max-w-sm w-full bg-slate-900 border-l-4 border-teal-500 text-white p-4 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none">
-        <div id="toast-icon" class="text-teal-400">
+    <div id="toast" class="fixed top-4 sm:top-6 left-4 right-4 sm:left-auto sm:right-6 z-50 transform translate-y-[-120px] opacity-0 transition-all duration-300 sm:max-w-sm w-auto sm:w-full bg-slate-900 border-l-4 border-teal-500 text-white p-4 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none">
+        <div id="toast-icon" class="text-teal-400 shrink-0">
             <i class="fa-solid fa-circle-check text-xl"></i>
         </div>
         <div class="flex-1">
@@ -47,38 +47,41 @@
         </div>
     </div>
 
-    <!-- Navigatsiya Menyusi -->
-    <header class="sticky top-0 z-40 px-6 py-4">
-        <nav class="max-w-7xl mx-auto glass-dark rounded-2xl px-6 py-4 flex justify-between items-center shadow-lg">
-            <a href="index.html" class="flex items-center space-x-3 cursor-pointer group">
-                <div class="bg-teal-500 p-2.5 rounded-xl text-slate-900 group-hover:bg-teal-400 transition-colors">
-                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+    <header class="sticky top-0 z-40 px-4 sm:px-6 py-3 sm:py-4 backdrop-blur-md bg-slate-950/50">
+        <nav class="max-w-7xl mx-auto glass-dark rounded-2xl px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap justify-between items-center gap-3 shadow-lg">
+            <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 cursor-pointer group shrink-0">
+                <div class="bg-teal-500 p-2 sm:p-2.5 rounded-xl text-slate-900 group-hover:bg-teal-400 transition-colors">
+                    <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
                 </div>
-                <span class="font-bold text-xl tracking-wide">UNIVERSITY<span class="text-teal-400">Portal</span></span>
+                <span class="font-bold text-lg sm:text-xl tracking-wide">UNIVERSITY<span class="text-teal-400 hidden sm:inline">Portal</span></span>
             </a>
             
-            <div class="flex space-x-6 font-medium text-sm text-slate-300 items-center">
-                <a href="index.html" class="hover:text-teal-400 transition-colors"><i class="fa-solid fa-arrow-left"></i> Orqaga (Asosiy)</a>
+            <div class="flex items-center gap-2 w-full sm:w-auto order-last sm:order-none justify-between sm:justify-end">
+                <a href="support_admin.html" class="inline-flex items-center gap-2 px-3 py-2 text-slate-300 hover:text-teal-400 hover:bg-slate-800/50 text-xs sm:text-sm font-medium rounded-md transition-colors bg-slate-800/30 sm:bg-transparent border border-slate-700/50 sm:border-transparent">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>Admin panel</span>
+                </a>
+                <a href="index.html" class="hover:text-teal-400 transition-colors flex items-center gap-2 text-xs sm:text-sm text-slate-300 font-medium px-3 py-2 sm:p-0">
+                    <i class="fa-solid fa-arrow-left"></i> <span class="hidden xs:inline">Orqaga</span>
+                </a>
             </div>
         </nav>
     </header>
 
-    <!-- Asosiy Tarkib -->
-    <main class="max-w-7xl mx-auto px-6 py-6 space-y-8 relative z-10 flex-grow w-full">
-        <section class="space-y-2">
-            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6 sm:space-y-8 relative z-10 flex-grow w-full">
+        <section class="space-y-2 text-center sm:text-left">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] sm:text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
                 <i class="fa-solid fa-circle-question"></i> Integratsiyalashgan qayta aloqa tizimi
             </span>
-            <h1 class="text-3xl md:text-4xl font-extrabold text-white">Elektron urojaatlar va arizalar portali</h1>
-            <p class="text-slate-400 text-sm max-w-2xl">Universitet ma'muriyatiga to'g'ridan-to'g'ri murojaat yo'llang. Ariza, shikoyat yoki taklifingiz asinxron nazoratdan o'tadi va rasmiy javob taqdim etiladi.</p>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight">Elektron murojaatlar va arizalar portali</h1>
+            <p class="text-slate-400 text-xs sm:text-sm max-w-2xl mx-auto sm:mx-0">Universitet ma'muriyatiga to'g'ridan-to'g'ri murojaat yo'llang. Ariza, shikoyat yoki taklifingiz asinxron nazoratdan o'tadi va rasmiy javob taqdim etiladi.</p>
         </section>
 
-        <hr class="border-slate-800/60">
+        <hr class="border-slate-800/60 hidden sm:block">
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <!-- Chap Ustun: Murojaat yo'llash formasi -->
-            <section class="lg:col-span-5 glass-dark p-6 rounded-3xl border border-slate-800/80 space-y-5 h-fit">
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+            <section class="lg:col-span-5 glass-dark p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-800/80 space-y-4 sm:space-y-5 h-fit">
+                <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-3 sm:border-0 sm:pb-0">
                     <i class="fa-solid fa-pen-fancy text-teal-400"></i> Yangi murojaat yaratish
                 </h2>
                 
@@ -88,13 +91,13 @@
                         <input type="text" id="std-fullname" required placeholder="F.I.SH." class="custom-input">
                     </div>
 
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="text-xs text-slate-400 block mb-1.5 font-medium">Talaba ID / Pasport</label>
                             <input type="text" id="std-id" required placeholder="e.g., U2010145" class="custom-input">
                         </div>
                         <div>
-                            <label class="text-xs text-slate-400 block mb-1.5 font-medium font-medium">Yo'nalishingiz / Kurs</label>
+                            <label class="text-xs text-slate-400 block mb-1.5 font-medium">Yo'nalishingiz / Kurs</label>
                             <select id="std-course" class="custom-input">
                                 <option value="1-kurs">1-kurs talabasi</option>
                                 <option value="2-kurs">2-kurs talabasi</option>
@@ -121,52 +124,49 @@
                     </div>
 
                     <div>
-                        <div class="flex justify-between items-center mb-1.5">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
                             <label class="text-xs text-slate-400 font-medium">Batafsil matni</label>
-                            <button onclick="SupportEngine.startSpeechRecognition('std-message')" type="button" class="text-xs text-slate-400 hover:text-teal-400 transition-all flex items-center gap-1 bg-slate-900/40 px-2 py-1 rounded-md border border-slate-800" title="Matnni ovoz orqali diktovka qilish">
-                                <i id="mic-std-message" class="fa-solid fa-microphone text-[10px]"></i> Ovozli yozish (So'zga o'tkazish)
+                            <button onclick="SupportEngine.startSpeechRecognition('std-message')" type="button" class="text-[10px] sm:text-xs text-slate-400 hover:text-teal-400 transition-all flex items-center gap-1.5 bg-slate-900/60 sm:bg-slate-900/40 px-2.5 py-1.5 sm:py-1 rounded-md border border-slate-700/50 sm:border-slate-800 w-full sm:w-auto justify-center" title="Matnni ovoz orqali diktovka qilish">
+                                <i id="mic-std-message" class="fa-solid fa-microphone text-[10px] sm:text-[10px]"></i> Ovozli yozish
                             </button>
                         </div>
                         <textarea id="std-message" rows="4" required placeholder="Ariza yoki muammo tafsilotlarini batafsil tushuntiring..." class="custom-input"></textarea>
                     </div>
 
-                    <button type="submit" class="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-3.5 rounded-xl text-sm transition-all flex justify-center items-center gap-2 shadow-lg shadow-teal-500/10">
+                    <button type="submit" class="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-3.5 rounded-xl text-sm transition-all flex justify-center items-center gap-2 shadow-lg shadow-teal-500/20 active:scale-[0.98]">
                         <i class="fa-solid fa-paper-plane"></i> Murojaatni rasmiylashtirish
                     </button>
                 </form>
             </section>
 
-            <!-- O'ng Ustun: Arizalarning holati va javoblar -->
             <section class="lg:col-span-7 space-y-4">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-clock-rotate-left text-indigo-400"></i> Murojaatlar tarixi va holati
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-indigo-400"></i> Murojaatlar tarixi
                     </h2>
-                    <span id="ticket-count" class="text-xs bg-slate-800 border border-slate-700 px-3 py-1 rounded-full font-mono text-slate-300">Jami: 0</span>
+                    <span id="ticket-count" class="text-[10px] sm:text-xs bg-slate-800 border border-slate-700 px-3 py-1 rounded-full font-mono text-slate-300">Jami: 0</span>
                 </div>
 
-                <!-- Qidiruv va Ovozli boshqaruv paneli -->
-                <div class="flex gap-2 items-center bg-slate-900/65 p-3 rounded-2xl border border-slate-800/80">
-                    <div class="relative flex-grow">
+                <div class="flex flex-col sm:flex-row gap-2 sm:items-center bg-slate-900/65 p-2 sm:p-3 rounded-xl sm:rounded-2xl border border-slate-800/80">
+                    <div class="relative flex-grow w-full">
                         <i class="fa-solid fa-magnifying-glass text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-                        <input type="text" id="ticket-search" oninput="SupportEngine.handleSearch(this.value)" placeholder="Tarixdan qidirish (mavzu, matn yoki F.I.SH.)..." class="custom-input pl-10 pr-10 !py-2 !text-xs">
-                        <button onclick="SupportEngine.startSpeechRecognition('ticket-search')" type="button" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-400 transition-colors" title="Ovozli qidiruvni faollashtirish">
-                            <i id="mic-ticket-search" class="fa-solid fa-microphone text-xs"></i>
+                        <input type="text" id="ticket-search" oninput="SupportEngine.handleSearch(this.value)" placeholder="Qidirish..." class="custom-input pl-9 pr-10 !py-2.5 !text-xs w-full">
+                        <button onclick="SupportEngine.startSpeechRecognition('ticket-search')" type="button" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-400 transition-colors p-2" title="Ovozli qidiruvni faollashtirish">
+                            <i id="mic-ticket-search" class="fa-solid fa-microphone text-xs sm:text-sm"></i>
                         </button>
                     </div>
-                    <button id="transfer-query-btn" onclick="SupportEngine.transferQueryToForm()" type="button" class="hidden bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold px-3 py-2 rounded-xl text-[11px] transition-all flex items-center gap-1 shrink-0 shadow-lg shadow-indigo-500/10 animate-pulse">
+                    <button id="transfer-query-btn" onclick="SupportEngine.transferQueryToForm()" type="button" class="hidden bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl text-[11px] transition-all flex justify-center items-center gap-1.5 shrink-0 shadow-lg shadow-indigo-500/10 animate-pulse">
                         <i class="fa-solid fa-file-export"></i> Arizaga o'tkazish
                     </button>
                 </div>
 
                 <div id="tickets-container" class="space-y-4">
-                    <!-- Dinamik arizalar shu yerga yuklanadi -->
-                </div>
+                    </div>
             </section>
         </div>
     </main>
 
-    <footer class="border-t border-slate-900 mt-20 py-6 text-center text-xs text-slate-500">
+    <footer class="border-t border-slate-800/60 mt-10 sm:mt-20 py-6 text-center text-[10px] sm:text-xs text-slate-500 px-4">
         <p>© 2026 Core Scalable Administration Node • Universitet Axborot Infratuzilmasi</p>
     </footer>
 
@@ -240,9 +240,9 @@
 
                 if (filteredTickets.length === 0) {
                     container.innerHTML = `
-                        <div class="text-center glass-dark p-16 rounded-3xl border border-slate-800/80">
-                            <i class="fa-regular fa-envelope-open text-slate-600 text-4xl mb-3 block"></i>
-                            <p class="text-sm text-slate-400 font-medium">
+                        <div class="text-center glass-dark p-10 sm:p-16 rounded-2xl sm:rounded-3xl border border-slate-800/80">
+                            <i class="fa-regular fa-envelope-open text-slate-600 text-3xl sm:text-4xl mb-3 block"></i>
+                            <p class="text-xs sm:text-sm text-slate-400 font-medium px-4">
                                 ${this.searchQuery ? 'Ushbu kalit so\'z bo\'yicha hech qanday murojaat topilmadi.' : 'Siz tomondan hozircha murojaat yuborilmagan.'}
                             </p>
                         </div>`;
@@ -257,37 +257,37 @@
                     let answerHTML = '';
                     if (ticket.status === 'Javob berildi' && ticket.answer) {
                         answerHTML = `
-                            <div class="mt-4 p-4 rounded-2xl bg-teal-950/30 border border-teal-500/20 space-y-1">
-                                <p class="text-xs font-bold text-teal-400 flex items-center gap-1.5">
+                            <div class="mt-3 sm:mt-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-teal-950/30 border border-teal-500/20 space-y-1">
+                                <p class="text-[11px] sm:text-xs font-bold text-teal-400 flex items-center gap-1.5">
                                     <i class="fa-solid fa-reply"></i> Ma'muriyat (Dekanat) rasmiy javobi:
                                 </p>
-                                <p class="text-xs text-slate-300 leading-relaxed font-medium">${ticket.answer}</p>
+                                <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed font-medium">${ticket.answer}</p>
                             </div>
                         `;
                     } else if (ticket.status === 'Yangi') {
                         answerHTML = `
-                            <div class="mt-4 p-3 rounded-2xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 flex items-center gap-2">
-                                <i class="fa-solid fa-hourglass-half text-amber-400"></i> Arizangiz navbatda turibdi. Dekanat javobi kutilmoqda...
+                            <div class="mt-3 sm:mt-4 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-900/60 border border-slate-800 text-[11px] sm:text-xs text-slate-400 flex items-center gap-2">
+                                <i class="fa-solid fa-hourglass-half text-amber-400 shrink-0"></i> Arizangiz navbatda turibdi. Dekanat javobi kutilmoqda...
                             </div>
                         `;
                     }
 
                     container.innerHTML += `
-                        <div class="glass-dark p-6 rounded-3xl border border-transparent hover:border-slate-800/80 transition-all space-y-4">
-                            <div class="flex items-center justify-between flex-wrap gap-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold border ${typeClass}">${ticket.type}</span>
-                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold border ${statusClass}">${ticket.status}</span>
+                        <div class="glass-dark p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-transparent hover:border-slate-800/80 transition-all space-y-3 sm:space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                    <span class="px-2 py-1 sm:px-2.5 sm:py-1 rounded-md text-[9px] sm:text-[10px] font-bold border ${typeClass}">${ticket.type}</span>
+                                    <span class="px-2 py-1 sm:px-2.5 sm:py-1 rounded-md text-[9px] sm:text-[10px] font-bold border ${statusClass}">${ticket.status}</span>
                                 </div>
-                                <span class="text-xs text-slate-500 font-mono">${ticket.date}</span>
+                                <span class="text-[10px] sm:text-xs text-slate-500 font-mono">${ticket.date}</span>
                             </div>
 
-                            <div class="space-y-1">
-                                <h3 class="text-base font-bold text-white">${ticket.subject}</h3>
-                                <p class="text-xs text-slate-400">Murojaat qiluvchi: <span class="text-slate-200 font-medium">${ticket.fullName} (${ticket.studentId})</span></p>
+                            <div class="space-y-0.5 sm:space-y-1">
+                                <h3 class="text-sm sm:text-base font-bold text-white leading-tight">${ticket.subject}</h3>
+                                <p class="text-[11px] sm:text-xs text-slate-400">Murojaat qiluvchi: <span class="text-slate-200 font-medium">${ticket.fullName} (${ticket.studentId})</span></p>
                             </div>
 
-                            <p class="text-xs text-slate-300 leading-relaxed bg-slate-950/30 p-3 rounded-xl border border-slate-900">${ticket.message}</p>
+                            <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed bg-slate-950/30 p-2.5 sm:p-3 rounded-lg sm:rounded-xl border border-slate-900/50">${ticket.message}</p>
 
                             ${answerHTML}
                         </div>
@@ -295,12 +295,10 @@
                 });
             },
 
-            // Qidiruv maydoni matni o'zgarganda
             handleSearch(val) {
                 this.searchQuery = val.trim();
                 const transferBtn = document.getElementById('transfer-query-btn');
                 
-                // Agar qidiruv so'zi bo'lsa "Arizaga o'tkazish" tugmasini ko'rsatish
                 if (this.searchQuery.length > 0) {
                     transferBtn.classList.remove('hidden');
                 } else {
@@ -309,15 +307,17 @@
                 this.render();
             },
 
-            // Qidirilgan matnni Yangi ariza formasi Mavzusiga o'tkazish
             transferQueryToForm() {
                 if (!this.searchQuery) return;
                 document.getElementById('std-subject').value = this.searchQuery;
                 NotificationModule.show('Qidiruv matni ariza mavzusiga muvaffaqiyatli o\'tkazildi!');
-                document.getElementById('std-message').focus();
+                
+                // Mobil qurilmada kursor qulay joylashishi uchun ozgina kechikish
+                setTimeout(() => {
+                    document.getElementById('std-message').focus();
+                }, 100);
             },
 
-            // Web Speech API orqali ovozni matnga o'tkazish funksiyasi
             startSpeechRecognition(inputId) {
                 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
                 if (!SpeechRecognition) {
@@ -326,7 +326,7 @@
                 }
                 
                 const recognition = new SpeechRecognition();
-                recognition.lang = 'uz-UZ'; // O'zbek tiliga sozlash
+                recognition.lang = 'uz-UZ';
                 recognition.interimResults = false;
                 recognition.maxAlternatives = 1;
 
@@ -334,7 +334,7 @@
                 const originalClassList = micIcon ? [...micIcon.classList] : [];
 
                 if (micIcon) {
-                    micIcon.className = 'fa-solid fa-circle-dot text-rose-500 animate-pulse text-xs';
+                    micIcon.className = 'fa-solid fa-circle-dot text-rose-500 animate-pulse text-[10px] sm:text-xs';
                 }
 
                 NotificationModule.show('Tizim ovoz eshitmoqda, gapiring...');
@@ -358,9 +358,7 @@
                     NotificationModule.show('Ovoz muvaffaqiyatli so\'zga o\'tkazildi!');
                 };
 
-                recognition.onspeechend = () => {
-                    recognition.stop();
-                };
+                recognition.onspeechend = () => recognition.stop();
 
                 recognition.onend = () => {
                     if (micIcon) {
@@ -401,13 +399,11 @@
                 currentTickets.unshift(newTicket);
                 localStorage.setItem('university_support_tickets', JSON.stringify(currentTickets));
 
-                // Formani tozalash
                 document.getElementById('std-fullname').value = '';
                 document.getElementById('std-id').value = '';
                 document.getElementById('std-subject').value = '';
                 document.getElementById('std-message').value = '';
                 
-                // Qidiruvni yashirish va tozalash
                 document.getElementById('ticket-search').value = '';
                 this.searchQuery = '';
                 document.getElementById('transfer-query-btn').classList.add('hidden');
@@ -418,7 +414,6 @@
             }
         };
 
-        // Real-time Storage Listener (Oyna o'rtasida real-vaqtda sinxronlash)
         window.addEventListener('storage', () => SupportEngine.render());
         window.onload = () => SupportEngine.init();
     </script>

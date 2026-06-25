@@ -7,8 +7,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- <link rel="stylesheet" href="lightdarkmode.css"> -->
-    <!-- Dinamik boshqariladigan masofaviy CSS stillari uchun konteyner -->
     <style id="dynamic-admin-styles"></style>
     
     <style>
@@ -53,8 +51,7 @@
 </head>
 <body class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
 
-    <!-- Dinamik Bildirishnoma (Toast Notification) -->
-    <div id="toast" class="fixed top-6 right-6 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 max-w-sm w-full bg-slate-900 border-l-4 border-teal-500 text-white p-4 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none">
+    <div id="toast" class="fixed top-4 md:top-6 right-4 md:right-6 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 max-w-[90%] md:max-w-sm w-full bg-slate-900 border-l-4 border-teal-500 text-white p-4 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none">
         <div id="toast-icon" class="text-teal-400">
             <i class="fa-solid fa-circle-check text-xl"></i>
         </div>
@@ -63,168 +60,149 @@
         </div>
     </div>
 
-    <!-- 3-Muammo Yechimi: Favqulodda Banner Moduli (Urgent Alert Banner) -->
-    <div id="urgent-emergency-banner" class="hidden bg-gradient-to-r from-rose-950 via-rose-900 to-rose-950 border-b border-rose-500/30 px-6 py-3 relative z-50">
+    <div id="urgent-emergency-banner" class="hidden bg-gradient-to-r from-rose-950 via-rose-900 to-rose-950 border-b border-rose-500/30 px-4 md:px-6 py-3 relative z-50">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 text-xs md:text-sm">
-            <div class="flex items-center space-x-3">
-                <span class="flex h-3 w-3 relative">
+            <div class="flex items-center space-x-3 overflow-hidden">
+                <span class="flex h-3 w-3 relative shrink-0">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
                 </span>
-                <span class="font-bold tracking-wider text-rose-300 uppercase">Tezkor ogohlantirish:</span>
-                <span id="urgent-banner-text" class="text-slate-200 font-medium truncate max-w-xs md:max-w-3xl">Tizimda muhim ma'muriy e'lon mavjud.</span>
+                <span class="font-bold tracking-wider text-rose-300 uppercase hidden sm:inline">Tezkor ogohlantirish:</span>
+                <span id="urgent-banner-text" class="text-slate-200 font-medium truncate max-w-[200px] sm:max-w-xs md:max-w-3xl">Tizimda muhim e'lon mavjud.</span>
             </div>
-            <button onclick="PortalEngine.dismissUrgentBanner()" class="text-rose-300 hover:text-white transition-colors text-base"><i class="fa-solid fa-xmark"></i></button>
+            <button onclick="PortalEngine.dismissUrgentBanner()" class="text-rose-300 hover:text-white transition-colors text-base shrink-0"><i class="fa-solid fa-xmark"></i></button>
         </div>
     </div>
 
-    <!-- Yuqoridagi Navigatsiya Menyusi (Header) -->
-<header class="sticky top-0 z-50 px-6 py-4">
-    <nav class="max-w-7xl mx-auto glass-dark rounded-2xl px-6 py-4 flex justify-between items-center shadow-lg">
-        <!-- Logotip (bosh sahifaga qaytish havolasi bilan) -->
-        <a href="./index.html" class="flex items-center space-x-3 group cursor-pointer">
-            <div class="bg-teal-500 p-2.5 rounded-xl text-slate-900 group-hover:bg-teal-400 transition-colors">
-                <i class="fa-solid fa-graduation-cap text-xl"></i>
+    <header class="sticky top-0 z-50 px-4 md:px-6 py-4">
+        <nav class="max-w-7xl mx-auto glass-dark rounded-2xl px-4 md:px-6 py-4 shadow-lg flex flex-wrap justify-between items-center transition-all duration-300">
+            <a href="./index.html" class="flex items-center space-x-2 md:space-x-3 group cursor-pointer">
+                <div class="bg-teal-500 p-2 md:p-2.5 rounded-xl text-slate-900 group-hover:bg-teal-400 transition-colors">
+                    <i class="fa-solid fa-graduation-cap text-lg md:text-xl"></i>
+                </div>
+                <span class="font-bold text-lg md:text-xl tracking-wide text-white">UNIVERSITY<span class="text-teal-400">Portal</span></span>
+            </a>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-teal-400 focus:outline-none p-2 text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            
+            <div id="nav-menu" class="hidden w-full md:flex md:w-auto md:space-x-6 font-medium text-sm text-slate-300 items-center flex-col md:flex-row space-y-4 md:space-y-0 mt-4 md:mt-0 pt-4 md:pt-0 border-t border-slate-800/50 md:border-none">
+                <a href="webside.html" class="hover:text-teal-400 transition-colors w-full md:w-auto text-center md:text-left">Yangiliklar</a>
+                <a href="new.html" class="hover:text-teal-400 transition-colors w-full md:w-auto text-center md:text-left">Bloglar</a>
+                
+                <a href="support.html" class="text-teal-400 hover:text-teal-300 font-semibold transition-colors flex items-center justify-center gap-1.5 w-full md:w-auto">
+                    <i class="fa-regular fa-comment-dots text-lg"></i> Murojaat yo'llash
+                </a>
+                
+                <span id="dynamic-links-container" class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-6 w-full md:w-auto items-center"></span>
+                
+                <a href="admin3.html" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all w-full md:w-auto mt-2 md:mt-0">
+                    <i class="fa-solid fa-lock text-teal-400"></i> Admin Panel
+                </a>
             </div>
-            <span class="font-bold text-xl tracking-wide text-white">UNIVERSITY<span class="text-teal-400">Portal</span></span>
-        </a>
-        
-        <!-- Navigatsiya tugmalari -->
-        <div class="flex space-x-6 font-medium text-sm text-slate-300 items-center">
-            <a href="news.html" class="hover:text-teal-400 transition-colors">Yangiliklar</a>
-            <a href="new.html" class="hover:text-teal-400 transition-colors">Bloglar</a>
-            
-            <!-- YANGI QO'SHILGAN MURojAAT YO'LLASH TUGMASI -->
-            <a href="support.html" class="text-teal-400 hover:text-teal-300 font-semibold transition-colors flex items-center gap-1.5">
-                <i class="fa-regular fa-comment-dots text-lg"></i> Murojaat yo'llash
-            </a>
-            
-            <span id="dynamic-links-container" class="flex space-x-6"></span>
-            
-            <!-- Admin panel xavfsiz havolasi -->
-            <a href="admin3.html" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-all">
-                <i class="fa-solid fa-lock text-teal-400"></i> Admin Panel
-            </a>
-        </div>
-    </nav>
-</header>
+        </nav>
+    </header>
 
-    <!-- Asosiy Qism -->
-    <main class="max-w-7xl mx-auto px-6 py-6 space-y-8 relative z-10">
+    <main class="max-w-7xl mx-auto px-4 md:px-6 py-4 md:py-6 space-y-8 relative z-10">
         
-        <!-- Portal Statstikalari va Kirish Hero -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-7 space-y-4">
-                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-300 border border-teal-500/20">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] md:text-xs font-semibold bg-teal-500/10 text-teal-300 border border-teal-500/20">
                     <span class="w-2 h-2 rounded-full bg-teal-400 pulse-dot"></span> Firestore Real-time Node Active
                 </span>
-                <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
                     Raqamlashtirilgan <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-indigo-400">Universitet Axborot</span> Platformasi
                 </h1>
-                <p class="text-slate-400 text-sm md:text-base leading-relaxed max-w-xl">
+                <p class="text-slate-400 text-sm md:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
                     Axborot shovqiniga qarshi maqsadli auditoriya filtrlari va real vaqtda sinxronlashuvchi asinxron yangiliklar oqimi tizimi.
                 </p>
             </div>
             
-            <!-- Statistika paneli (Admin dashboardga uyg'un) -->
-            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-                <div class="glass-dark p-4 rounded-2xl border border-slate-800 flex flex-col justify-between">
-                    <span class="text-xs text-slate-400">Tizimdagi jami e'lonlar</span>
-                    <span id="stats-total-posts" class="text-3xl font-extrabold text-teal-400 font-mono mt-2">0</span>
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3 md:gap-4">
+                <div class="glass-dark p-4 md:p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                    <span class="text-[10px] md:text-xs text-slate-400">Tizimdagi jami e'lonlar</span>
+                    <span id="stats-total-posts" class="text-2xl md:text-3xl font-extrabold text-teal-400 font-mono mt-2">0</span>
                 </div>
-                <div class="glass-dark p-4 rounded-2xl border border-slate-800 flex flex-col justify-between">
-                    <span class="text-xs text-slate-400">Arxivlanmagan (Faol)</span>
-                    <span id="stats-active-posts" class="text-3xl font-extrabold text-indigo-400 font-mono mt-2">0</span>
+                <div class="glass-dark p-4 md:p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                    <span class="text-[10px] md:text-xs text-slate-400">Arxivlanmagan (Faol)</span>
+                    <span id="stats-active-posts" class="text-2xl md:text-3xl font-extrabold text-indigo-400 font-mono mt-2">0</span>
                 </div>
             </div>
         </section>
 
         <hr class="border-slate-800/80">
 
-        <!-- 1-Muammo Yechimi: Axborot shovqiniga qarshi yo'naltirish filtri -->
         <section id="news-section" class="space-y-6">
-            <div class="glass-dark p-6 rounded-3xl border border-slate-800/80 space-y-4">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="glass-dark p-4 md:p-6 rounded-3xl border border-slate-800/80 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
-                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-filter text-teal-400"></i> Maqsadli yo'naltirish paneli (Axborot shovqiniga qarshi filtr)
+                        <h2 class="text-base md:text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-filter text-teal-400"></i> Maqsadli yo'naltirish paneli
                         </h2>
-                        <p class="text-xs text-slate-400">O'zingizga daxldor bo'lgan kurs yoki rolni tanlang, tizim keraksiz xabarlarni avtomatik chetlatadi.</p>
+                        <p class="text-xs text-slate-400 mt-1">O'zingizga daxldor bo'lgan kurs yoki rolni tanlang, tizim keraksiz xabarlarni avtomatik chetlatadi.</p>
                     </div>
                     
-                    <!-- Qidiruv maydoni -->
-                    <div class="relative w-full md:w-80">
-                        <i class="fa-solid fa-magnifying-glass text-slate-500 absolute left-4.5 top-1/2 -translate-y-1/2 text-xs"></i>
-                        <input type="text" id="news-search" oninput="PortalEngine.handleSearch(this.value)" placeholder="E'lonlar ichidan qidirish..." class="w-full bg-slate-950/60 border border-slate-800 rounded-xl pl-11 pr-4 py-2 text-xs text-slate-100 focus:outline-none focus:border-teal-500 transition-colors">
+                    <div class="relative w-full lg:w-80 shrink-0">
+                        <i class="fa-solid fa-magnifying-glass text-slate-500 absolute left-4 top-1/2 -translate-y-1/2 text-xs"></i>
+                        <input type="text" id="news-search" oninput="PortalEngine.handleSearch(this.value)" placeholder="E'lonlar ichidan qidirish..." class="w-full bg-slate-950/60 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-teal-500 transition-colors">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2 border-t border-slate-800/60">
-                    <!-- Auditoriya filtrlari (Chap ustun) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-4 border-t border-slate-800/60">
                     <div class="lg:col-span-6 space-y-2">
                         <label class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Mening kursim / rolim:</label>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button onclick="PortalEngine.setAudience('Barchasi')" id="aud-Barchasi" class="filter-btn active">Barcha talabalar</button>
-                            <button onclick="PortalEngine.setAudience('1-kurs')" id="aud-1-kurs" class="filter-btn">1-kurs</button>
-                            <button onclick="PortalEngine.setAudience('2-kurs')" id="aud-2-kurs" class="filter-btn">2-kurs</button>
-                            <button onclick="PortalEngine.setAudience('3-kurs')" id="aud-3-kurs" class="filter-btn">3-kurs</button>
-                            <button onclick="PortalEngine.setAudience('4-kurs')" id="aud-4-kurs" class="filter-btn">4-kurs (Bitiruvchi)</button>
-                            <button onclick="PortalEngine.setAudience('O\'qituvchilar')" id="aud-O'qituvchilar" class="filter-btn">O'qituvchilar</button>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="PortalEngine.setAudience('Barchasi')" id="aud-Barchasi" class="filter-btn active flex-1 sm:flex-none">Barcha talabalar</button>
+                            <button onclick="PortalEngine.setAudience('1-kurs')" id="aud-1-kurs" class="filter-btn flex-1 sm:flex-none">1-kurs</button>
+                            <button onclick="PortalEngine.setAudience('2-kurs')" id="aud-2-kurs" class="filter-btn flex-1 sm:flex-none">2-kurs</button>
+                            <button onclick="PortalEngine.setAudience('3-kurs')" id="aud-3-kurs" class="filter-btn flex-1 sm:flex-none">3-kurs</button>
+                            <button onclick="PortalEngine.setAudience('4-kurs')" id="aud-4-kurs" class="filter-btn flex-1 sm:flex-none">4-kurs</button>
+                            <button onclick="PortalEngine.setAudience('O\'qituvchilar')" id="aud-O'qituvchilar" class="filter-btn flex-1 sm:flex-none">O'qituvchilar</button>
                         </div>
                     </div>
 
-                    <!-- Kategoriya filtrlari (O'ng ustun) -->
                     <div class="lg:col-span-6 space-y-2">
                         <label class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">E'lon turkumi (Kategoriya):</label>
-                        <div class="flex flex-wrap gap-1.5 lg:justify-end">
-                            <button onclick="PortalEngine.setCategory('all')" id="cat-all" class="filter-btn active">Barchasi</button>
-                            <button onclick="PortalEngine.setCategory('Academic')" id="cat-Academic" class="filter-btn">Academic</button>
-                            <button onclick="PortalEngine.setCategory('Exams')" id="cat-Exams" class="filter-btn">Exams & Grading</button>
-                            <button onclick="PortalEngine.setCategory('Events')" id="cat-Events" class="filter-btn">Events</button>
-                            <button onclick="PortalEngine.setCategory('Urgent')" id="cat-Urgent" class="filter-btn">Urgent</button>
+                        <div class="flex flex-wrap gap-2 lg:justify-end">
+                            <button onclick="PortalEngine.setCategory('all')" id="cat-all" class="filter-btn active flex-1 sm:flex-none">Barchasi</button>
+                            <button onclick="PortalEngine.setCategory('Academic')" id="cat-Academic" class="filter-btn flex-1 sm:flex-none">Academic</button>
+                            <button onclick="PortalEngine.setCategory('Exams')" id="cat-Exams" class="filter-btn flex-1 sm:flex-none">Exams</button>
+                            <button onclick="PortalEngine.setCategory('Events')" id="cat-Events" class="filter-btn flex-1 sm:flex-none">Events</button>
+                            <button onclick="PortalEngine.setCategory('Urgent')" id="cat-Urgent" class="filter-btn flex-1 sm:flex-none">Urgent</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Dasturlangan Yangiliklar va Modullar Oqimi -->
-            <div id="news-container" class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                <!-- Dinamik xabarlar shu yerda aks etadi -->
-            </div>
+            <div id="news-container" class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
+                </div>
         </section>
 
     </main>
 
-    <!-- Pastki Qism -->
-    <footer class="border-t border-slate-900 mt-20 py-8 text-center text-xs text-slate-500">
+    <footer class="border-t border-slate-900 mt-10 md:mt-20 py-6 md:py-8 text-center text-[10px] md:text-xs text-slate-500 px-4">
         <p>© 2026 Core Scalable Administration Node • Universitet Axborot Infratuzilmasi</p>
     </footer>
 
     <script>
-        function applyTheme(theme) {
-            const btn = document.getElementById('theme-btn');
-
-             if (theme === 'light') {
-             document.body.classList.add('light-mode');
-                btn.innerHTML = '☀️';
+        // Mobil menyuni boshqarish
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('nav-menu');
+            const icon = this.querySelector('i');
+            
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+            
+            if(menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
             } else {
-                document.body.classList.remove('light-mode');
-                btn.innerHTML = '🌙';
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
             }
-        }
+        });
 
-        function toggleTheme() {
-            const current = localStorage.getItem('theme') || 'dark';
-
-            if (current === 'dark') {
-                localStorage.setItem('theme', 'light');
-                applyTheme('light');
-            } else {
-                localStorage.setItem('theme', 'dark');
-                applyTheme('dark');
-            }
-        }
-        // Ranglar va Dizayn tizimi xaritalari
         const tagStyles = {
             'Academic': 'bg-blue-500/10 text-blue-400 border-blue-500/20',
             'Exams': 'bg-amber-500/10 text-amber-400 border-amber-500/20',
@@ -236,7 +214,7 @@
             {
                 id: 101,
                 title: "Universitet Kengashining o'quv yili yakuni bo'yicha majlisi dars jadvali yangilanishi",
-                content: "Yangi dars rejasi tasdiqlandi. Dars vaqtlari va xonalar taqsimoti bilan shaxsiy kabinet orqali tanishishingiz tavsiya etiladi. Barcha kurslar ushbu jadvalga rioya qilishlari shart.",
+                content: "Yangi dars rejasi tasdiqlandi. Dars vaqtlari va xonalar taqsimoti bilan shaxsiy kabinet orqali tanishishingiz tavsiya etiladi.",
                 category: "Academic",
                 audience: "Barchasi",
                 ttl: "unlimited",
@@ -249,8 +227,8 @@
             },
             {
                 id: 102,
-                title: "Yillik Bitiruv malakaviy ishini (BMI) topshirish qoidalari va muddatlari",
-                content: "4-kurs bitiruvchilari diqqatiga! BMI loyihalarining dastlabki taqdimot va uning yakuniy himoya muddatlari belgilandi. Dekanatga barcha hujjatlarni taqdim qilish muddati qat'iy nazoratda.",
+                title: "Yillik Bitiruv malakaviy ishini (BMI) topshirish qoidalari",
+                content: "4-kurs bitiruvchilari diqqatiga! BMI loyihalarining dastlabki taqdimot muddatlari belgilandi.",
                 category: "Urgent",
                 audience: "4-kurs",
                 ttl: "14",
@@ -261,7 +239,6 @@
             }
         ];
 
-        // Toast Bildirishnomalar Moduli
         const NotificationModule = {
             show(message, type = 'success') {
                 const toast = document.getElementById('toast');
@@ -279,14 +256,10 @@
                 }
 
                 toast.classList.add('toast-active');
-
-                setTimeout(() => {
-                    toast.classList.remove('toast-active');
-                }, 3000);
+                setTimeout(() => toast.classList.remove('toast-active'), 3000);
             }
         };
 
-        // Tizimning Asosiy Funksional Dvigateli (Core Live Feed Engine)
         const PortalEngine = {
             currentAudience: 'Barchasi',
             currentCategory: 'all',
@@ -294,13 +267,10 @@
 
             init() {
                 let savedFeed = localStorage.getItem('lyceum_news_feed');
-                if (!savedFeed) {
-                    localStorage.setItem('lyceum_news_feed', JSON.stringify(defaultNews));
-                }
+                if (!savedFeed) localStorage.setItem('lyceum_news_feed', JSON.stringify(defaultNews));
                 this.render();
             },
 
-            // Ma'lumotlarni saralash va xavfsiz render qilish
             render() {
                 const container = document.getElementById('news-container');
                 const rawData = localStorage.getItem('lyceum_news_feed');
@@ -308,12 +278,10 @@
                 
                 container.innerHTML = '';
 
-                // Statstikalarni hisoblash
                 document.getElementById('stats-total-posts').textContent = collection.length;
                 const activeCount = collection.filter(post => post.ttl === 'unlimited' || parseInt(post.ttl) > 0).length;
                 document.getElementById('stats-active-posts').textContent = activeCount;
 
-                // 3-Muammo Yechimi: Favqulodda "Urgent" e'lonlar mavjud bo'lsa yuqorida tezkor bannerni yoqish
                 const emergencyAlert = collection.find(post => post.category === 'Urgent');
                 const banner = document.getElementById('urgent-emergency-banner');
                 if (emergencyAlert && sessionStorage.getItem('emergency_dismissed') !== 'true') {
@@ -323,7 +291,6 @@
                     banner.classList.add('hidden');
                 }
 
-                // 1-Muammo Yechimi: Axborot shovqiniga qarshi mantiqiy süzgich (Filter)
                 const filteredCollection = collection.filter(post => {
                     const matchAudience = this.currentAudience === 'Barchasi' || post.audience === 'Barchasi' || post.audience === this.currentAudience;
                     const matchCategory = this.currentCategory === 'all' || post.category === this.currentCategory;
@@ -334,19 +301,17 @@
 
                 if (filteredCollection.length === 0) {
                     container.innerHTML = `
-                        <div class="col-span-12 text-center glass-dark p-16 rounded-3xl border border-slate-800">
-                            <i class="fa-regular fa-folder-open text-slate-600 text-4xl mb-3 block"></i>
-                            <p class="text-sm text-slate-400 font-medium">Belgilangan mezonlar bo'yicha e'lonlar topilmadi.</p>
+                        <div class="col-span-1 md:col-span-12 text-center glass-dark p-10 md:p-16 rounded-3xl border border-slate-800">
+                            <i class="fa-regular fa-folder-open text-slate-600 text-3xl md:text-4xl mb-3 block"></i>
+                            <p class="text-xs md:text-sm text-slate-400 font-medium">Belgilangan mezonlar bo'yicha e'lonlar topilmadi.</p>
                         </div>`;
                     return;
                 }
 
-                // Kartalarni generatsiya qilish va har biriga "Q&A" bloklarini biriktirish
                 filteredCollection.forEach(post => {
                     const tagClass = tagStyles[post.category] || 'bg-slate-500/10 text-slate-400 border-slate-500/20';
                     const cardSpan = post.span || 'md:col-span-12';
                     
-                    // Q&A ro'yxatini render qilish
                     let qaHTML = '';
                     if (post.qaEnabled !== false) {
                         const questions = post.qaList || [];
@@ -354,26 +319,26 @@
                         
                         questions.forEach(q => {
                             questionsListHTML += `
-                                <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/80 space-y-1">
-                                    <p class="text-xs text-slate-300 font-medium"><i class="fa-regular fa-comment-question text-teal-400 mr-1.5"></i> ${q.question}</p>
-                                    <p class="text-xs text-teal-400 pl-4 border-l border-slate-800"><i class="fa-solid fa-circle-check text-[10px] mr-1"></i> ${q.answer || 'Ma\'muriyat tomonidan ko\'rib chiqilmoqda...'}</p>
+                                <div class="bg-slate-950/40 p-2.5 md:p-3 rounded-xl border border-slate-800/80 space-y-1">
+                                    <p class="text-[11px] md:text-xs text-slate-300 font-medium"><i class="fa-regular fa-comment-question text-teal-400 mr-1.5"></i> ${q.question}</p>
+                                    <p class="text-[11px] md:text-xs text-teal-400 pl-3 md:pl-4 border-l border-slate-800"><i class="fa-solid fa-circle-check text-[10px] mr-1"></i> ${q.answer || 'Ko\'rib chiqilmoqda...'}</p>
                                 </div>
                             `;
                         });
 
                         qaHTML = `
-                            <div class="mt-6 pt-6 border-t border-slate-800/60 space-y-3">
-                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
-                                    <span>Savol-javoblar munozarasi (${questions.length})</span>
-                                    <span class="text-[9px] bg-teal-500/10 text-teal-400 px-2 py-0.5 rounded border border-teal-500/20">Moderatsiya faol</span>
+                            <div class="mt-4 md:mt-6 pt-4 md:pt-6 border-t border-slate-800/60 space-y-3">
+                                <h4 class="text-[10px] md:text-xs font-bold uppercase tracking-wider text-slate-400 flex flex-wrap gap-2 items-center justify-between">
+                                    <span>Savol-javoblar (${questions.length})</span>
+                                    <span class="text-[8px] md:text-[9px] bg-teal-500/10 text-teal-400 px-2 py-0.5 rounded border border-teal-500/20">Moderatsiya faol</span>
                                 </h4>
                                 <div class="space-y-2 max-h-44 overflow-y-auto pr-1">
-                                    ${questionsListHTML.length > 0 ? questionsListHTML : '<p class="text-[11px] text-slate-500 italic">Hozircha savollar kelib tushmagan.</p>'}
+                                    ${questionsListHTML.length > 0 ? questionsListHTML : '<p class="text-[10px] md:text-[11px] text-slate-500 italic">Hozircha savollar yo\'q.</p>'}
                                 </div>
                                 <form onsubmit="PortalEngine.handleAskQuestion(event, ${post.id})" class="flex gap-2 pt-2">
-                                    <input type="text" placeholder="E'lon bo'yicha savolingizni yozing..." required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-teal-500">
-                                    <button type="submit" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-3 py-1.5 rounded-xl text-xs transition-colors flex items-center gap-1 shrink-0">
-                                        <i class="fa-solid fa-paper-plane text-[10px]"></i> Yuborish
+                                    <input type="text" placeholder="Savolingizni yozing..." required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-[11px] md:text-xs text-slate-200 focus:outline-none focus:border-teal-500">
+                                    <button type="submit" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-3 py-1.5 rounded-xl text-[10px] md:text-xs transition-colors flex items-center gap-1 shrink-0">
+                                        <i class="fa-solid fa-paper-plane text-[9px] md:text-[10px]"></i> Yuborish
                                     </button>
                                 </form>
                             </div>
@@ -381,18 +346,17 @@
                     }
 
                     container.innerHTML += `
-                        <div class="${cardSpan} custom-target-card glass-dark p-6 md:p-8 rounded-3xl shadow-xl flex flex-col justify-between transition-all border border-transparent hover:border-slate-800 animate-fadeIn">
-                            <div class="space-y-4">
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="px-2.5 py-1 rounded-md text-xs font-semibold border ${tagClass}">${post.category}</span>
-                                        <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800/80 text-slate-300 border border-slate-700/60"><i class="fa-solid fa-users text-[9px] mr-1"></i> ${post.audience || 'Barchasi'}</span>
+                        <div class="col-span-1 ${cardSpan} custom-target-card glass-dark p-5 md:p-8 rounded-3xl shadow-xl flex flex-col justify-between transition-all border border-transparent hover:border-slate-800">
+                            <div class="space-y-3 md:space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="px-2 md:px-2.5 py-1 rounded-md text-[10px] md:text-xs font-semibold border ${tagClass}">${post.category}</span>
+                                        <span class="px-2 py-0.5 rounded text-[9px] md:text-[10px] bg-slate-800/80 text-slate-300 border border-slate-700/60"><i class="fa-solid fa-users text-[8px] mr-1"></i> ${post.audience || 'Barchasi'}</span>
                                     </div>
-                                    <span class="text-xs text-slate-500">${post.date}</span>
+                                    <span class="text-[10px] md:text-xs text-slate-500">${post.date}</span>
                                 </div>
-                                <h3 class="text-xl font-bold text-white leading-snug">${post.title}</h3>
-                                <p class="text-slate-400 text-sm leading-relaxed">${post.content}</p>
-                                
+                                <h3 class="text-lg md:text-xl font-bold text-white leading-snug">${post.title}</h3>
+                                <p class="text-slate-400 text-xs md:text-sm leading-relaxed">${post.content}</p>
                                 ${qaHTML}
                             </div>
                         </div>`;
@@ -401,7 +365,6 @@
                 this.syncAdminOverrides();
             },
 
-            // 1-Muammo Yechimi: Talabalar tomonidan berilgan savollarni saqlash va rasmiy javoblarni mock-simulyatsiya qilish
             handleAskQuestion(e, postId) {
                 e.preventDefault();
                 const form = e.target;
@@ -409,15 +372,13 @@
                 const questionText = input.value.trim();
 
                 let currentFeed = JSON.parse(localStorage.getItem('lyceum_news_feed')) || [];
-                
                 currentFeed = currentFeed.map(post => {
                     if (post.id === postId) {
                         const qa = post.qaList || [];
-                        // Amaliy namoyish uchun: savol yuborilganda, orqasidan avtomatik javob generatsiya qilinadi.
                         qa.push({
                             id: Date.now(),
                             question: questionText,
-                            answer: "Tizimli muhandislik yechimi doirasida avtomatlashtirilgan javob: so'rovingiz qabul qilindi va dekanat moderatorlari tomonidan ko'rib chiqilmoqda."
+                            answer: "Tizim: so'rovingiz qabul qilindi."
                         });
                         return { ...post, qaList: qa };
                     }
@@ -426,27 +387,22 @@
 
                 localStorage.setItem('lyceum_news_feed', JSON.stringify(currentFeed));
                 input.value = '';
-                NotificationModule.show('Savolingiz yuborildi va rasmiy moderatsiyadan o\'tdi!');
+                NotificationModule.show('Savolingiz yuborildi!');
                 this.render();
-                window.dispatchEvent(new Event('storage'));
             },
 
-            // Admin panel masofaviy o'zgarishlarini sinxronizatsiya qilish
             syncAdminOverrides() {
-                // Dinamik interfeys sozlamalari
                 const injectedCSS = localStorage.getItem('admin_injected_css');
                 document.getElementById('dynamic-admin-styles').innerHTML = injectedCSS || '';
 
-                // Dinamik havolalarni navigatsiya paneliga chiqarish
                 const injectedLinks = JSON.parse(localStorage.getItem('admin_injected_links')) || [];
                 const linksContainer = document.getElementById('dynamic-links-container');
                 linksContainer.innerHTML = '';
                 injectedLinks.forEach(link => {
-                    linksContainer.innerHTML += `<a href="${link.url}" target="_blank" class="hover:text-teal-400 text-sm font-medium transition-all">${link.name}</a>`;
+                    linksContainer.innerHTML += `<a href="${link.url}" target="_blank" class="hover:text-teal-400 w-full md:w-auto text-center md:text-left text-sm font-medium transition-all">${link.name}</a>`;
                 });
             },
 
-            // Auditoriya filtri o'zgartirilganda
             setAudience(aud) {
                 this.currentAudience = aud;
                 document.querySelectorAll('[id^="aud-"]').forEach(btn => btn.classList.remove('active'));
@@ -454,7 +410,6 @@
                 this.render();
             },
 
-            // Kategoriya filtri o'zgartirilganda
             setCategory(cat) {
                 this.currentCategory = cat;
                 document.querySelectorAll('[id^="cat-"]').forEach(btn => btn.classList.remove('active'));
@@ -462,38 +417,19 @@
                 this.render();
             },
 
-            // Qidiruv ishlaganda
             handleSearch(val) {
                 this.searchQuery = val;
                 this.render();
             },
 
-            // Favqulodda bannerni yopish
             dismissUrgentBanner() {
                 sessionStorage.setItem('emergency_dismissed', 'true');
                 this.render();
             }
         };
 
-        // Real-time Storage Listener (Oyna o'rtasida real-vaqtda ma'lumotlarni sinxronlash)
         window.addEventListener('storage', () => PortalEngine.render());
-        window.onload = () => {
-            PortalEngine.init();
-
-            const savedTheme = localStorage.getItem('theme');
-
-            if (savedTheme) {
-                applyTheme(savedTheme);
-            } else {
-                const hour = new Date().getHours();
-
-                if (hour >= 6 && hour < 18) {
-                    applyTheme('light');
-                } else {
-                    applyTheme('dark');
-                }
-            }
-        };
+        window.onload = () => PortalEngine.init();
     </script>
 </body>
 </html>

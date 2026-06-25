@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Universitet Portali - Raqamli Axborot Hubi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -11,7 +11,7 @@
     <style id="dynamic-admin-styles"></style>
     
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
         .glass-dark { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
         .filter-btn { background-color: rgba(30, 41, 59, 0.4); border: 1px solid rgba(71, 85, 105, 0.4); color: #94a3b8; padding: 0.5rem 1rem; border-radius: 0.75rem; font-size: 0.8125rem; transition: all 0.2s; }
         .filter-btn:hover { border-color: #14b8a6; color: #f1f5f9; }
@@ -25,29 +25,29 @@
     </style>
 </head>
 <body class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-100 min-h-screen">
-    <!-- Navigatsiya Menyusi -->
-    <header class="sticky top-0 z-40 px-6 py-4">
-        <nav class="max-w-7xl mx-auto glass-dark rounded-2xl px-6 py-4 flex justify-between items-center shadow-lg">
-            <a href="index.html" class="flex items-center space-x-3 cursor-pointer group">
-                <div class="bg-teal-500 p-2.5 rounded-xl text-slate-900 group-hover:bg-teal-400 transition-colors">
-                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+    <header class="sticky top-0 z-40 px-3 sm:px-6 py-3 sm:py-4">
+        <nav class="max-w-7xl mx-auto glass-dark rounded-2xl px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap gap-3 justify-between items-center shadow-lg">
+            <a href="new.html" class="flex items-center space-x-2 sm:space-x-3 cursor-pointer group">
+                <div class="bg-teal-500 p-2 sm:p-2.5 rounded-xl text-slate-900 group-hover:bg-teal-400 transition-colors">
+                    <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
                 </div>
-                <span class="font-bold text-xl tracking-wide">IQuestions<span class="text-teal-400">Portal</span></span>
+                <span class="font-bold text-lg sm:text-xl tracking-wide">IQuestions<span class="text-teal-400">Portal</span></span>
             </a>
             
-            <div class="flex space-x-6 font-medium text-sm text-slate-300 items-center">
-                <a href="index.html" class="hover:text-teal-400 transition-colors"><i class="fa-solid fa-arrow-left"></i> Orqaga (Asosiy)</a>
-            </div>
+            <a href="index.html" class="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-xl transition-all border border-slate-700">
+                <i class="fa-solid fa-house text-xs text-teal-400"></i>
+                <span class="text-xs font-medium hidden sm:block">Asosiy sahifa</span>
+            </a>
         </nav>
     </header>
 
-    <div id="toast" class="fixed top-6 right-6 z-[100] transform translate-y-[-100px] opacity-0 transition-all duration-300 max-w-sm w-full bg-slate-900 border-l-4 border-teal-500 text-white p-4 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none">
-        <div id="toast-icon" class="text-teal-400"><i class="fa-solid fa-circle-check text-xl"></i></div>
-        <p id="toast-message" class="text-sm font-medium">Muvaffaqiyatli!</p>
+    <div id="toast" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-6 sm:top-6 z-[100] transform -translate-y-full opacity-0 transition-all duration-300 max-w-sm w-auto bg-slate-900 border-l-4 border-teal-500 text-white p-3 sm:p-4 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none mx-auto sm:mx-0">
+        <div id="toast-icon" class="text-teal-400 shrink-0"><i class="fa-solid fa-circle-check text-xl"></i></div>
+        <p id="toast-message" class="text-xs sm:text-sm font-medium break-words w-full">Muvaffaqiyatli!</p>
     </div>
 
-    <main class="max-w-7xl mx-auto px-6 py-12">
-        <section id="news-container" class="grid grid-cols-1 md:grid-cols-12 gap-6">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-12">
+        <section id="news-container" class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6">
             </section>
     </main>
 
@@ -87,25 +87,25 @@
                     const questions = post.qaList || [];
                     
                     let questionsListHTML = questions.map(q => `
-                        <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-800 space-y-1">
-                            <p class="text-xs text-slate-300 font-medium"><i class="fa-regular fa-user text-teal-500 mr-1.5"></i>${q.question}</p>
-                            <p class="text-xs text-teal-400 pl-5 border-l-2 border-teal-500/30 italic"><i class="fa-solid fa-check-double text-[10px] mr-1"></i>${q.answer}</p>
+                        <div class="bg-slate-900/50 p-2.5 sm:p-3 rounded-xl border border-slate-800 space-y-1.5">
+                            <p class="text-[11px] sm:text-xs text-slate-300 font-medium leading-relaxed"><i class="fa-regular fa-user text-teal-500 mr-1.5"></i>${q.question}</p>
+                            <p class="text-[11px] sm:text-xs text-teal-400 pl-4 sm:pl-5 border-l-2 border-teal-500/30 italic leading-relaxed"><i class="fa-solid fa-check-double text-[9px] mr-1"></i>${q.answer}</p>
                         </div>
                     `).join('');
 
                     container.innerHTML += `
-                        <div class="md:col-span-8 glass-dark p-6 rounded-3xl border border-slate-800">
-                            <h3 class="text-xl font-bold text-white mb-2">${post.title}</h3>
-                            <p class="text-slate-400 text-sm mb-6">${post.content}</p>
+                        <div class="md:col-span-8 glass-dark p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-800">
+                            <h3 class="text-lg sm:text-xl font-bold text-white mb-2 leading-tight">${post.title}</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mb-5 sm:mb-6">${post.content}</p>
                             
-                            <div class="mt-6 pt-6 border-t border-slate-800">
-                                <h4 class="text-xs font-bold uppercase text-slate-500 mb-3">Savol-javoblar (${questions.length})</h4>
-                                <div class="space-y-3 max-h-48 overflow-y-auto custom-scroll mb-4 pr-1">
+                            <div class="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-slate-800">
+                                <h4 class="text-[10px] sm:text-xs font-bold uppercase text-slate-500 mb-2.5 sm:mb-3">Savol-javoblar (${questions.length})</h4>
+                                <div class="space-y-2.5 sm:space-y-3 max-h-40 sm:max-h-48 overflow-y-auto custom-scroll mb-4 pr-1">
                                     ${questionsListHTML || '<p class="text-xs text-slate-600 italic">Hozircha savollar yo\'q.</p>'}
                                 </div>
-                                <form onsubmit="PortalEngine.handleAskQuestion(event, ${post.id})" class="flex gap-2">
-                                    <input type="text" placeholder="Savolingizni yozing..." required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white focus:border-teal-500 focus:outline-none">
-                                    <button type="submit" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition-all">
+                                <form onsubmit="PortalEngine.handleAskQuestion(event, ${post.id})" class="flex flex-col sm:flex-row gap-2 mt-2">
+                                    <input type="text" placeholder="Savolingizni yozing..." required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 sm:px-4 py-2.5 sm:py-2 text-[11px] sm:text-xs text-white focus:border-teal-500 focus:outline-none">
+                                    <button type="submit" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-4 py-2.5 sm:py-2 rounded-xl text-[11px] sm:text-xs transition-all w-full sm:w-auto shrink-0 active:scale-95">
                                         Yuborish
                                     </button>
                                 </form>
@@ -126,7 +126,9 @@
                     return;
                 }
 
-                // UI holatini o'zgartirish
+                // Kiritish maydonidan fokusni olish (mobil klaviaturani yopish uchun)
+                input.blur();
+
                 const btn = form.querySelector('button');
                 btn.disabled = true;
                 btn.textContent = 'Yuborilmoqda...';
